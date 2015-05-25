@@ -7,11 +7,16 @@ My interest began with reading the [Mandelbrot set article](http://www.mathworks
 
 After getting help to setup Arrayfire libraries, on [arrayfire google groups](https://groups.google.com/forum/#!topic/arrayfire-users/hujufLlli6Y) in a Visual Studio project, I was stuck since MATLAB doesn't have an official document to setup MEX CUDA files using VS. Hence I went to [Stack Overflow](http://stackoverflow.com/questions/30408286/compiling-cuda-mex-files-using-visual-studio-2013-ide), to get help for the setup.
 
-Finally I was able to achieve that integration of ArrayFire GPU library to work in MATLAB enviornment. Attached are the pictures of Mandelbrot set computation using 5 approaches and the execution time on my machine: 
+Finally I was able to achieve that integration of ArrayFire GPU library to work in MATLAB enviornment. Attached are the pictures of Mandelbrot set computation using 5 approaches and the execution time on my machine:
+ 
 1. Using CPU (see ExecutionCPU.pdf)
+
 2. Using GPU Naive (see ExecutionGPUNaive.pdf) 
+
 3. Using GPU with arrayfun (see ExecutionGPUArrayfun.pdf)
+
 4. Using ArrayFire CUDA (see ExecutionGPUArrayFireLib.pdf)
+
 5. Using direct CUDA kernel as described in the original [article] (http://www.mathworks.com/help/distcomp/examples/illustrating-three-approaches-to-gpu-computing-the-mandelbrot-set.html) (see ExecutionGPU_CUDAkernel.pdf).
 
 Although currently ArrayFire code doesn't outperforms the direct CUDA kernel program, I plan to find out how to optimize it but for now this is a complete set, it will suffice the need for anyone starting out. All this took weeks to finally piece together everything and produce a working program. So I decided to open this up and now anyone in the community interested in it can easily use it. 

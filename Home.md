@@ -8,42 +8,12 @@ My interest began with reading the [Mandelbrot set article](http://www.mathworks
 
 After getting help to setup Arrayfire libraries, on [arrayfire google groups](https://groups.google.com/forum/#!topic/arrayfire-users/hujufLlli6Y) in a Visual Studio project, I was stuck since MATLAB doesn't have an official document to setup MEX CUDA files using VS. Hence I went to [Stack Overflow](http://stackoverflow.com/questions/30408286/compiling-cuda-mex-files-using-visual-studio-2013-ide), to get help for the setup. Armed with these helps I tried to make a Mex file that has CUDA and ArrayFire to compute the mandelbrot set. 
 
-The following is the simple MATLAB code include in folder [TestNVIDIA](https://github.com/syedalamabbas/MexCUDA_ArrayFire/tree/master/TestNVIDIA) with [GPU_4_Mandelbrot.m](https://github.com/syedalamabbas/MexCUDA_ArrayFire/blob/master/TestNVIDIA/GPU_4_Mandelbrot.m) that uses the generated file [MEXMandelbrotCUDAArrayFire.mexw64](https://github.com/syedalamabbas/MexCUDA_ArrayFire/blob/master/x64/Release/MEXMandelbrotCUDAArrayFire.mexw64) of the Visual Studio project:
-
-`addpath('D:\GitHub\MexCUDA_ArrayFire\x64\Release')`
-
-`t = tic();`
-
-`x = gpuArray.linspace( xlim(1), xlim(2), gridSize );`
-
-`y = gpuArray.linspace( ylim(1), ylim(2), gridSize );`
-
-`[xGrid,] = meshgrid( x, y );`
-
-`count = ones( size(xGrid), 'gpuArray' );`
+The following is the simple MATLAB function call, included in folder [TestNVIDIA](https://github.com/syedalamabbas/MexCUDA_ArrayFire/tree/master/TestNVIDIA) inside the MATLAB file [GPU_4_Mandelbrot.m](https://github.com/syedalamabbas/MexCUDA_ArrayFire/blob/master/TestNVIDIA/GPU_4_Mandelbrot.m) that uses the generated file [MEXMandelbrotCUDAArrayFire.mexw64](https://github.com/syedalamabbas/MexCUDA_ArrayFire/blob/master/x64/Release/MEXMandelbrotCUDAArrayFire.mexw64) of the Visual Studio project:
 
 `Outcount = MEXMandelbrotCUDAArrayFire(x,y, count,maxIterations, gridSize);`
 
-`% count = gather( count ); % Fetch the data back from the GPU`
-
-`gpuArrayFireTime = toc( t );  `
-
-`figure, `
-
-`fig = gcf;   `
-
-`fig.Position = [200 200 600 600]; `
-
-`imagesc( x, y, Outcount' ) `
-
-`axis image `
-
-`colormap( [jet();flipud( jet() );0 0 0] );`
-
-`title( sprintf( '%1.3fsecs (With ArrayFire GPU Accelerated Library) = %1.1fx faster', ...`
-    `gpuArrayFireTime, cpuTime/gpuArrayFireTime ) );`
-
-Finally I was able to achieve that integration of ArrayFire GPU library to work in MATLAB enviornment. Attached are the pictures of Mandelbrot set computation using 5 approaches and the execution time on my machine:
+That is it, thats all you have to do in MATLAB when the mex is ready, just like a normal function call. 
+Finally I was able to achieve that integration of ArrayFire GPU library to work in MATLAB enviornment for computing Mandelbrot set. Attached are the pictures of Mandelbrot set computation using 5 approaches and the execution time on my machine:
  
 1. Using CPU (see [ExecutionCPU.pdf](https://github.com/syedalamabbas/MexCUDA_ArrayFire/blob/master/ExecutionCPU.pdf))
 

@@ -12,7 +12,7 @@ Finally I was able to achieve that integration of ArrayFire GPU library to work 
  
 1. Using CPU (see [ExecutionCPU.pdf](https://github.com/syedalamabbas/MexCUDA_ArrayFire/blob/master/ExecutionCPU.pdf))
 
-2. Using GPU Naive (see [ExecutionGPUNaive.pdf] (https://github.com/syedalamabbas/MexCUDA_ArrayFire/blob/master/ExecutionCPU.pdf)) 
+2. Using GPU Naive (see [ExecutionGPUNaive.pdf] (https://github.com/syedalamabbas/MexCUDA_ArrayFire/blob/master/ExecutionGPUNaive.pdf)) 
 
 3. Using GPU with arrayfun (see [ExecutionGPUArrayfun.pdf] 
 (https://github.com/syedalamabbas/MexCUDA_ArrayFire/blob/master/ExecutionGPUArrayfun.pdf) )

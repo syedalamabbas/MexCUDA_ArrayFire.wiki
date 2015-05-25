@@ -8,7 +8,7 @@ My interest began with reading the [Mandelbrot set article](http://www.mathworks
 
 After getting help to setup Arrayfire libraries, on [arrayfire google groups](https://groups.google.com/forum/#!topic/arrayfire-users/hujufLlli6Y) in a Visual Studio project, I was stuck since MATLAB doesn't have an official document to setup MEX CUDA files using VS. Hence I went to [Stack Overflow](http://stackoverflow.com/questions/30408286/compiling-cuda-mex-files-using-visual-studio-2013-ide), to get help for the setup. Armed with these helps I tried to make a Mex file that has CUDA and ArrayFire to compute the mandelbrot set. 
 
-The following is the simple MATLAB code include in folder TESTNVIDIA with GPU_4_Mandelbrot.m that uses the generated file MEXMandelbrotCUDAArrayFire.mexw64 of the Visual Studio project:
+The following is the simple MATLAB code include in folder [TestNVIDIA](https://github.com/syedalamabbas/MexCUDA_ArrayFire/tree/master/TestNVIDIA) with [GPU_4_Mandelbrot.m](https://github.com/syedalamabbas/MexCUDA_ArrayFire/blob/master/TestNVIDIA/GPU_4_Mandelbrot.m) that uses the generated file [MEXMandelbrotCUDAArrayFire.mexw64](https://github.com/syedalamabbas/MexCUDA_ArrayFire/blob/master/x64/Release/MEXMandelbrotCUDAArrayFire.mexw64) of the Visual Studio project:
 
 `addpath('D:\GitHub\MexCUDA_ArrayFire\x64\Release')`
 

@@ -1,6 +1,7 @@
 Welcome to the **MexCUDA_ArrayFire** wiki!
 
 Dear Community, 
+
 As the name suggests, this project creates a [MATLAB](http://www.mathworks.com/products/matlab/) mex file that has CUDA runtime and uses [ArrayFire](http://arrayfire.com/) to do Mandelbrot set computations. 
 
 My interest began with reading the [Mandelbrot set article](http://www.mathworks.com/help/distcomp/examples/illustrating-three-approaches-to-gpu-computing-the-mandelbrot-set.html). I came across the [ArrayFire](http://arrayfire.com/) library on [NVIDIA forums](https://developer.nvidia.com/gpu-accelerated-libraries). I decided to take a new approach to the [Mandelbrot set article](http://www.mathworks.com/help/distcomp/examples/illustrating-three-approaches-to-gpu-computing-the-mandelbrot-set.html) by using ArrayFire code so that I can compare with rest of the three approaches. But the usage wasn't that straightforward.  
